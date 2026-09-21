@@ -1,8 +1,36 @@
-# CMP3011 PROJECT
-CMP3011_PROJECT
-Mustafa Kağan Civelek 2102837
-Musa Eren Yakut 2001357
-Mücahid Enes Deniz 2003376
-This repository has been created by collaboration of Mustafa Kağan CİVELEK, Mücahid Enes DENİZ and Musa Eren YAKUT.
-Object detection is a crucial task in computer vision, with applications in areas such as surveillance, healthcare, and autonomous systems. This report presents the methodology, implementation, and evaluation of two popular object detection models, SSD (Single Shot MultiBox Detector) and YOLO (You Only Look Once), applied to mask classification.
+# Face-mask detection with YOLO and SSD
 
+A university computer-vision project exploring detection of faces with a mask, without a mask, and with an incorrectly worn mask. The repository brings together training notebooks, model checkpoints, a webcam inference script and the original experiment reports.
+
+Developed collaboratively by **Mustafa Kağan Civelek, Mücahid Enes Deniz and Musa Eren Yakut** for CMP3011.
+
+## Explore the project
+
+| Area | Files and focus |
+| --- | --- |
+| YOLO experiments | [Training notebook](yoloV8_based_train.ipynb), `best.pt` and [result graphs](result_graphs/) |
+| SSD experiments | [PyTorch/torchvision notebook](ssd_based_model_train.ipynb), `ssd_face_mask_detector.pth` and [training plot](ssd_based_training_graph.png) |
+| Camera inference | [webcamtest.py](webcamtest.py): capture frames, run YOLO and display annotated detections |
+| Project documentation | [Report](CMP3011_PROJECT_REPORT.docx) and [presentation PDF](Computer%20vision%20CMP3011-%20Project%20%281%29.pdf) |
+
+The work covers bounding-box annotations, dataset preparation, detector training and evaluation through precision/recall curves and confusion matrices. The notebooks use a Kaggle Face Mask Detection dataset; paths reflect the original notebook environment.
+
+## Historical results
+
+The plot below is an existing coursework output, retained unchanged. It illustrates the class-level precision/recall evaluation; it is not a new benchmark or a claim about performance in deployment.
+
+![Historical precision-recall curves for the three mask classes](result_graphs/PR_curve.png)
+
+Additional [training curves](result_graphs/results_for_yolo.png) and the [confusion matrix](result_graphs/yolo_confusion_matrix.png) are available for closer inspection.
+
+## Running the webcam example
+
+Use a Python virtual environment with `ultralytics` and `opencv-python`. The original script expects `runs/detect/train10/best.pt`; update that path to a trusted compatible checkpoint (for example, the repository's `best.pt`) before running `python webcamtest.py`. Camera index `0` is used, and `q` exits the preview. Running the script opens your camera.
+
+The training notebooks require their original data/dependencies and path adaptation. Model files are serialized artifacts: load only checkpoints you trust. Third-party dataset, framework and pretrained-model terms remain separate from authorship of this coursework.
+
+## Project status
+
+Completed coursework retained as portfolio evidence, with no ongoing feature-development commitment. Training, live-camera behavior and historical metrics were not reproduced during the portfolio documentation update. The original report is preserved as written; its TensorFlow description of SSD differs from the notebook's PyTorch/torchvision implementation. Use the code for implementation details.
+
+The related [cmp3011project archive](https://github.com/menesdeniz1/cmp3011project) preserves overlapping coursework artifacts; this repository is the main portfolio entry. No additional webcam video was uploaded during the update.
