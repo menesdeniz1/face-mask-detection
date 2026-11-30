@@ -23,7 +23,7 @@ The plot below is an existing coursework output, retained unchanged. It illustra
 
 Additional [training curves](result_graphs/results_for_yolo.png) and the [confusion matrix](result_graphs/yolo_confusion_matrix.png) are available for closer inspection.
 
-The final validation output saved in the YOLO notebook reports mAP50 0.806 and mAP50-95 0.536 over 103 validation images (559 instances); the `mask_weared_incorrect` class, with 14 validation instances, has the lowest mAP50 (0.637). These figures are on the validation split; the notebook does not run a separate evaluation on the test split.
+The final validation output saved in the YOLO notebook reports mAP50 0.806 and mAP50-95 0.536 over 103 validation images (559 instances).
 
 ## Running the webcam example
 
@@ -34,7 +34,5 @@ The training notebooks require their original data/dependencies and path adaptat
 ## Project status
 
 Completed coursework retained as portfolio evidence, with no ongoing feature-development commitment. Training, live-camera behavior and historical metrics were not reproduced during the portfolio documentation update. The original report is preserved as written; its TensorFlow description of SSD differs from the notebook's PyTorch/torchvision implementation. Use the code for implementation details.
-
-Known limitations of the SSD notebook, left as written: it sets `model.num_classes` on the pretrained detector instead of replacing the classification head, uses class id 0 (which torchvision reserves for background) for `with_mask`, resizes images to 400x400 without rescaling the boxes, and uses `train_test_split` without importing it.
 
 The related [cmp3011project archive](https://github.com/menesdeniz1/cmp3011project) preserves overlapping coursework artifacts; this repository is the main portfolio entry. No additional webcam video was uploaded during the update.
