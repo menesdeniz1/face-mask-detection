@@ -1,6 +1,6 @@
 # Face-mask detection with YOLO and SSD
 
-A university computer-vision project exploring detection of faces with a mask, without a mask, and with an incorrectly worn mask. The repository brings together training notebooks, model checkpoints, a webcam inference script and the original experiment reports.
+A university computer-vision project that detects faces and classifies them as with a mask, without a mask, or with an incorrectly worn mask. It contains training notebooks for YOLOv8n and SSDLite, model checkpoints, a webcam script that runs a YOLO model, and the course report.
 
 Developed collaboratively by **Mustafa Kağan Civelek, Mücahid Enes Deniz and Musa Eren Yakut** for CMP3011.
 
@@ -8,31 +8,42 @@ Developed collaboratively by **Mustafa Kağan Civelek, Mücahid Enes Deniz and M
 
 | Area | Files and focus |
 | --- | --- |
-| YOLO experiments | [Training notebook](yoloV8_based_train.ipynb) (Ultralytics YOLOv8n, 80 epochs), `best.pt` and [result graphs](result_graphs/) |
-| SSD experiments | [PyTorch/torchvision notebook](ssd_based_model_train.ipynb) (SSDLite320 MobileNetV3-Large, 80 epochs), `ssd_face_mask_detector.pth` and [training-loss plot](ssd_based_training_graph.png) |
-| Camera inference | [webcamtest.py](webcamtest.py): capture frames, run YOLO and display annotated detections; `test video for real time detection.mp4` is a video file kept from the original upload |
-| Project documentation | [Report](CMP3011_PROJECT_REPORT.docx) and [presentation PDF](Computer%20vision%20CMP3011-%20Project%20%281%29.pdf) |
+| YOLO experiment | [Training notebook](yoloV8_based_train.ipynb) (Ultralytics YOLOv8n, 80 epochs), `best.pt` and [result graphs](result_graphs/) |
+| SSD experiment | [PyTorch/torchvision notebook](ssd_based_model_train.ipynb) (SSDLite320 MobileNetV3-Large, 80 epochs) and `ssd_face_mask_detector.pth` |
+| Webcam demo | [webcamtest.py](webcamtest.py): captures frames, runs YOLO and shows the annotated detections |
+| Course documents | [Report](CMP3011_PROJECT_REPORT.docx) and [assignment brief](Computer%20vision%20CMP3011-%20Project%20%281%29.pdf) |
 
-The work covers parsing the dataset's Pascal VOC bounding-box annotations, converting them to YOLO format, splitting images into train/validation/test sets, detector training and evaluation. Precision/recall curves and the confusion matrix come from the YOLO run; the SSD notebook records only the training loss. The notebooks use a Kaggle Face Mask Detection dataset; paths reflect the original notebook environment.
+## How it works
 
-## Historical results
+The notebooks use the [Kaggle Face Mask Detection dataset](https://www.kaggle.com/datasets/andrewmvd/face-mask-detection), which is not included here. The YOLO notebook reads the Pascal VOC annotations, converts them to YOLO format, splits the 853 images into 579 training, 103 validation and 171 test images, and fine-tunes a pretrained YOLOv8n model. The included `best.pt` carries the same validation metrics in its metadata as the saved notebook run. The data is imbalanced: 3,232 boxes with a mask, 717 without and 123 incorrectly worn.
 
-The plot below is an existing coursework output, retained unchanged. It illustrates the class-level precision/recall evaluation; it is not a new benchmark or a claim about performance in deployment.
+## Results
 
-![Historical precision-recall curves for the three mask classes](result_graphs/PR_curve.png)
+The final validation output saved in the YOLO notebook reports mAP50 0.806 and mAP50-95 0.536 over 103 validation images (559 instances), with precision 0.860 and recall 0.745. By class, mAP50 is 0.949 with a mask, 0.832 without a mask and 0.637 for incorrectly worn masks; the last figure rests on only 14 validation instances.
 
-Additional [training curves](result_graphs/results_for_yolo.png) and the [confusion matrix](result_graphs/yolo_confusion_matrix.png) are available for closer inspection.
+![Precision-recall curves for the three mask classes on the validation split](result_graphs/PR_curve.png)
 
-The final validation output saved in the YOLO notebook reports mAP50 0.806 and mAP50-95 0.536 over 103 validation images (559 instances).
+See also the [training curves](result_graphs/results_for_yolo.png) and the [confusion matrix](result_graphs/yolo_confusion_matrix.png).
 
-## Running the webcam example
+## Running the webcam demo
 
-Use a Python virtual environment with `ultralytics` and `opencv-python`. The original script expects `runs/detect/train10/best.pt`; update that path to a trusted compatible checkpoint (for example, the repository's `best.pt`) before running `python webcamtest.py`. Camera index `0` is used, and `q` exits the preview. Running the script opens your camera.
+In a Python virtual environment:
 
-The training notebooks require their original data/dependencies and path adaptation. Model files are serialized artifacts: load only checkpoints you trust. Third-party dataset, framework and pretrained-model terms remain separate from authorship of this coursework.
+```sh
+pip install ultralytics opencv-python
+python webcamtest.py
+```
+
+Before running the script, change the model path in `webcamtest.py` from `runs/detect/train10/best.pt`, which is not in the repository, to the included `best.pt`. If you use another checkpoint, load only files you trust. The script opens camera `0`; press `q` to exit.
+
+The training notebooks were written for Kaggle (the YOLO run used Ultralytics 8.3.57 and Python 3.10), so paths need to be adapted elsewhere.
+
+## Limitations
+
+- The SSD notebook records only training loss, so there is no measured YOLO-versus-SSD comparison.
 
 ## Project status
 
-Completed coursework retained as portfolio evidence, with no ongoing feature-development commitment. Training, live-camera behavior and historical metrics were not reproduced during the portfolio documentation update. The original report is preserved as written; its TensorFlow description of SSD differs from the notebook's PyTorch/torchvision implementation. Use the code for implementation details.
+Completed coursework with no ongoing feature development. Training, the webcam demo and the recorded metrics were not re-run for this documentation. Dataset, framework and pretrained-model terms are separate from the authorship of this coursework.
 
-The related [cmp3011project archive](https://github.com/menesdeniz1/cmp3011project) preserves overlapping coursework artifacts; this repository is the main portfolio entry. No additional webcam video was uploaded during the update.
+The archived [cmp3011project](https://github.com/menesdeniz1/cmp3011project) repository is an earlier home of the same coursework; this repository is the main entry.
